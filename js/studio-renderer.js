@@ -77,7 +77,9 @@ export function createPhotoRenderer(canvas, fallback, onState) {
     for(const [x,y,rx,ry] of mask.wheels){brush.beginPath();brush.ellipse(x,y,rx,ry,0,0,Math.PI*2);brush.fill();}
     const wheels=brush.getImageData(0,0,width,height).data;
     brush.clearRect(0,0,width,height);
-    if(mask.seats)brush.fill(new Path2D(mask.seats));
+    // Only the 718 source has clearly exposed seat leather. Keep the other
+    // models' reflective glazing untouched; compare their leather in Interior.
+    if(model.id==='718' && mask.seats)brush.fill(new Path2D(mask.seats));
     const seats=brush.getImageData(0,0,width,height).data;
     for(let i=0;i<pixels.data.length;i+=4){
      const r=pixels.data[i],g=pixels.data[i+1],b=pixels.data[i+2];
