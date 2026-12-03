@@ -65,34 +65,9 @@ function showStory() {
   openDialog(dialogTop('AN ENDURING OBSESSION') + '<div class="story-body"><div><span class="eyebrow">THE STORY</span><h2 id="detail-title">A restless<br><em>kind of heritage.</em></h2></div><ol class="timeline"><li><strong>1948</strong><p>The 356 marks the beginning of the Porsche sports car story. A light, purposeful idea with a lasting influence.</p></li><li><strong>1963</strong><p>The car that would become the 911 makes its debut. The silhouette begins a story that continues to evolve.</p></li><li><strong>2002</strong><p>The Cayenne opens a new chapter, bringing Porsche’s sporting perspective to a different kind of vehicle.</p></li><li><strong>2019</strong><p>The Taycan introduces a fully electric expression of the Porsche sports car.</p></li></ol></div>');
 }
 function showAbout() {
-  openDialog(dialogTop('A PROJECT BY SIMON TALMO') + '<div class="about-body"><h2 id="detail-title">A shared obsession.</h2><p>Porsche Perspective is an independent enthusiast concept, originally designed and coded by Simon Talmo. This new edition brings that original passion into an editorial experience.</p><p>This is not an official Porsche website, dealership or ordering service. The design studio is an illustrative colour study. Actual options, pricing and availability are provided by Porsche.</p><p>The model collection includes photographs of earlier generations and original concept illustrations. Photography: Porsche / PistonHeads and Unsplash. The model illustrations were newly AI-generated for this edition and are creative representations. Driving footage comes from Simon’s original project.</p><p><a href="https://github.com/simontalmo/porsche1" target="_blank" rel="noopener noreferrer">Explore the project on GitHub</a></p></div>');
+  openDialog(dialogTop('A PROJECT BY SIMON TALMO') + '<div class="about-body"><h2 id="detail-title">A shared obsession.</h2><p>Porsche Perspective is an independent enthusiast concept, originally designed and coded by Simon Talmo. This new edition brings that original passion into an editorial experience.</p><p>This is not an official Porsche website, dealership or ordering service. The design studio pairs model reference images with a personal material palette. The photograph does not change with the finish selections. Actual options, pricing and availability are provided by Porsche.</p><p>The model collection includes photographs of earlier generations and original concept illustrations. Photography: Porsche / PistonHeads and Unsplash. The model illustrations were newly AI-generated for this edition and are creative representations. Driving footage comes from Simon’s original project.</p><p><a href="https://github.com/simontalmo/porsche1" target="_blank" rel="noopener noreferrer">Explore the project on GitHub</a></p></div>');
 }
 
-// A deliberately illustrative sports car, rather than a misleading vehicle configurator.
-function carIllustration(model) {
-  const suv = ['macan', 'cayenne'].includes(model);
-  const saloon = ['panamera', 'taycan'].includes(model);
-  const roof = suv ? 'M218 164 C235 144 270 109 304 104 L470 104 C506 108 544 139 575 159' : saloon ? 'M218 164 C246 146 279 115 314 111 L439 111 C482 116 513 148 550 164' : 'M218 164 C250 147 279 113 313 109 C369 101 420 117 458 142 L492 164';
-  return `<div class="car-art"><svg viewBox="0 0 800 330" role="img" aria-label="Illustrative ${escape(model)} silhouette in your selected finish"><defs><linearGradient id="paint" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="var(--paint-light)"/><stop offset=".38" stop-color="var(--paint)"/><stop offset=".76" stop-color="var(--paint-dark)"/><stop offset="1" stop-color="var(--paint)"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#74928c"/><stop offset=".55" stop-color="#243d38"/><stop offset="1" stop-color="#11221e"/></linearGradient><radialGradient id="tire"><stop offset=".6" stop-color="#151b19"/><stop offset=".85" stop-color="#303732"/><stop offset="1" stop-color="#111613"/></radialGradient><filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter></defs><ellipse cx="404" cy="265" rx="310" ry="11" fill="#1b2f20" opacity=".19" filter="url(#shadow)"/>
-  <path d="M92 210 Q88 185 140 177 L218 164 ${roof.slice(8)} Q605 163 660 180 L702 195 Q720 207 711 235 L665 249 L139 249 Q103 242 94 229Z" fill="url(#paint)" stroke="#13291d" stroke-width="1.5"/>
-  <path d="${roof} Q394 153 218 164Z" fill="url(#paint)" stroke="#183528" stroke-width="1.3"/>
-  <path d="${suv ? 'M248 155 Q274 121 311 119 L462 119 Q491 124 533 155Z' : saloon ? 'M251 157 Q280 125 316 124 L432 124 Q464 126 507 157Z' : 'M252 157 Q282 124 316 122 Q375 115 414 139 L441 157Z'}" fill="url(#glass)" stroke="#a6b9a6" stroke-width="1.4"/>
-  <path d="${suv ? 'M361 119 361 155 M455 119 472 155' : saloon ? 'M354 124 354 157 M435 125 450 157' : 'M348 121 347 158'}" fill="none" stroke="#132c21" stroke-width="5"/>
-  <path d="M${suv ? '367' : '348'} 163 L${suv ? '370' : '356'} 232 Q444 240 503 232 L520 170" fill="none" stroke="#142b20" opacity=".55"/>
-  <path d="M230 170 Q445 156 663 187" fill="none" stroke="#ffffff" stroke-width="2" opacity=".3"/>
-  <path d="M277 227 Q418 239 535 225" fill="none" stroke="#99ac8c" stroke-width="1.4" opacity=".5"/>
-  <path d="M141 238 H654" stroke="#11281b" stroke-width="9"/>
-  <path d="M660 181 685 189" stroke="#bd3e30" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="117" cy="195" rx="17" ry="8" transform="rotate(-12 117 195)" fill="#e5eedb" stroke="#697f6a" stroke-width="2"/><path d="M104 197 129 191" stroke="#fff" stroke-width="2"/>
-  <path d="M95 218 140 213 M662 220 708 215" stroke="#0c1c13" stroke-width="5"/>
-  <path d="M411 173h18" stroke="#1d3427" stroke-width="4" stroke-linecap="round"/>
-  <path d="M447 151 462 153 468 161 444 160Z" fill="var(--paint-dark)" stroke="#203e2d"/>
-  <path d="M290 155 L293 145 Q295 141 300 142 L304 148 L309 155Z M373 156 L376 147 Q379 144 383 147 L390 156Z" fill="var(--interior)"/>
-  ${[209,588].map((x,i)=>`<g transform="translate(${x} 232)"><circle r="51" fill="url(#tire)"/><circle r="40" fill="#879088"/><circle r="36" fill="#1a211e"/><path d="M20-23 24 18" stroke="#c8a642" stroke-width="8"/><g class="wheel-metal">${Array.from({length:10},(_,n)=>`<path transform="rotate(${n*36})" d="M-3-5-4-34 1-37 5-7Z"/>`).join('')}</g><circle r="12" fill="#929e94"/><circle r="7" fill="#353e36"/><circle r="2" fill="#cbb47c"/><circle r="44" fill="none" stroke="#606b61" opacity=".5"/></g>`).join('')}
-  <path d="M159 228 Q165 175 208 175 Q254 175 261 228 M536 228 Q541 176 588 176 Q635 176 641 228" fill="none" stroke="var(--paint-light)" opacity=".5" stroke-width="2"/>
-  <path d="M106 233 151 243 M648 243 700 230" fill="none" stroke="#dce5cf" opacity=".25"/>
-  <text x="459" y="204" fill="#c6d5bb" font-size="9" font-family="Arial" letter-spacing="2">${escape(model.toUpperCase())}</text></svg></div>`;
-}
 let configuration;
 function setupStudio() {
   const form = $('#configuration-form');
@@ -114,7 +89,12 @@ function setupStudio() {
     document.documentElement.style.setProperty('--wheel', configuration.wheel === 'dark' ? '#565f59' : '#cbd0ce');
     document.documentElement.style.setProperty('--interior', configuration.interior === 'tan' ? '#ac7950' : '#272a29');
     $('[data-stage-model]').textContent = model.name;
-    $('[data-car-art]').innerHTML = carIllustration(model.id);
+    const reference = $('[data-studio-photo]');
+    if (reference.getAttribute('src') !== model.image) reference.src = model.image;
+    reference.alt = model.alt;
+    $('[data-reference-kind]').textContent = model.image.startsWith('assets/models/') ? 'AI-generated model reference' : 'Model reference photography';
+    $('[data-wheel-name]').textContent = configuration.wheel === 'dark' ? 'Satin dark' : 'Brushed silver';
+    $('[data-interior-name]').textContent = configuration.interior === 'tan' ? 'Cognac' : 'Black';
     $('[data-finish-name]').textContent = finish.name;
     $('[data-selected-color]').textContent = finish.name;
     $('[data-finish-mood]').textContent = finish.mood;
