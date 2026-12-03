@@ -22,3 +22,16 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:cal
 @media(min-width:1600px){.studio-photograph>img{aspect-ratio:1.8}.material-sample{height:100px}}
 @media(max-width:800px){.studio-photograph>img{aspect-ratio:1.6}.palette-board{padding:25px 28px}.material-sample{height:86px}}
 @media(max-width:560px){.studio-photograph>img{aspect-ratio:1.2;object-position:center 60%}.studio-photograph figcaption{left:20px;right:20px;bottom:20px;gap:6px}.studio-photograph figcaption>strong{font-size:2.3rem}.studio-photograph figcaption>.eyebrow{font-size:.55rem}.studio-photograph figcaption>span:last-child{font-size:.7rem}.palette-board{padding:23px 20px}.palette-heading{gap:12px;align-items:flex-start;margin-bottom:20px}.palette-heading h2{font-size:1.45rem;max-width:180px;line-height:1.2}.palette-heading .text-link{font-size:.65rem;white-space:nowrap;padding-top:0}.palette-heading .eyebrow{font-size:.55rem}.material-grid{gap:10px}.material-sample{height:58px}.material-card>span{font-size:.6rem;margin-top:10px}.material-card>strong{font-size:.7rem;line-height:1.6}.palette-mood{font-size:.75rem}.reference-note{font-size:.65rem}}
+
+/* Stable photographic material preview: one camera and background per model. */
+.studio-view-switch{display:flex;gap:.3rem;padding:.7rem;background:var(--paper,#f5f4ef);border-bottom:1px solid var(--line,#d8ddd3)}
+.studio-view-switch button{padding:.65rem 1.3rem;border:1px solid transparent;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:.875rem}
+.studio-view-switch button[aria-pressed=true]{background:#173c30;color:#fff}
+.studio-photograph canvas{display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover}
+.studio-photograph [hidden]{display:none}
+.studio-photograph[aria-busy=true] canvas{opacity:.75}
+.render-status{font-size:.875rem;padding:0 1.5rem;margin:.4rem 0;min-height:1.2em}
+.render-status:empty{display:none}
+@media(min-width:1600px){.studio-photograph canvas{aspect-ratio:1.8}}
+@media(max-width:900px){.studio-photograph canvas{aspect-ratio:1.6}}
+@media(max-width:560px){.studio-photograph canvas{aspect-ratio:1.2}}
