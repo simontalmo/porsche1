@@ -1,1 +1,33 @@
-# talmo
+# Porsche Perspective
+
+An independent Porsche enthusiast concept, originally designed and coded by **Simon Talmo**, redesigned as an editorial experience with a deep racing-green palette, self-hosted typography and a responsive layout.
+
+## The experience
+
+- `index.html`: editorial landing page, original driving film, model selection and heritage timeline.
+- `models.html`: all six original model families, category filters, model detail dialogs and a personal saved collection.
+- `manufactors.html`: the original Custom URL, now an illustrative design studio with five paint moods, two wheel finishes, two interior moods, local saving and shareable links.
+- `404.html`: a recovery page for the GitHub Pages project path.
+
+Selections are kept in this browser only. Storage and clipboard failures have fallbacks. There are no accounts, analytics, purchases, bookings or remote data collection. The studio is a creative colour study, not Porsche's official configurator.
+
+## Run locally
+
+Node.js 24 or newer; no third-party runtime dependencies.
+
+```sh
+npm ci
+npm test
+npm run build
+npm start
+```
+
+Open the local URL printed by the server. `PORT` can override the default port. `npm run build` creates a static `dist/` with only public application assets.
+
+The existing GitHub Pages site is https://simontalmo.github.io/porsche1/. Source changes are kept on a separate branch for review; the built site can be published from `gh-pages` without overwriting the original `main` source.
+
+## Accessibility and resilience
+
+Native dialogs support Escape and focus containment, buttons have visible focus states, controls are labelled, motion respects `prefers-reduced-motion`, the film plays only after a user action, and the collection has an official-site link when JavaScript is unavailable. Assets and fonts are self-hosted.
+
+Read [ASSETS.md](ASSETS.md) for imagery and font attribution. Porsche names and marks belong to their respective owners. This project is not affiliated with Porsche AG.
