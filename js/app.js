@@ -71,12 +71,13 @@ function showAbout() {
 // A deliberately illustrative sports car, rather than a misleading vehicle configurator.
 function carIllustration(model) {
   const suv = ['macan', 'cayenne'].includes(model);
-  const roof = suv ? 'M218 164 C235 144 270 109 304 104 L470 104 C506 108 544 139 575 159' : 'M218 164 C250 147 279 113 313 109 C369 101 420 117 458 142 L492 164';
+  const saloon = ['panamera', 'taycan'].includes(model);
+  const roof = suv ? 'M218 164 C235 144 270 109 304 104 L470 104 C506 108 544 139 575 159' : saloon ? 'M218 164 C246 146 279 115 314 111 L439 111 C482 116 513 148 550 164' : 'M218 164 C250 147 279 113 313 109 C369 101 420 117 458 142 L492 164';
   return `<div class="car-art"><svg viewBox="0 0 800 330" role="img" aria-label="Illustrative ${escape(model)} silhouette in your selected finish"><defs><linearGradient id="paint" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="var(--paint-light)"/><stop offset=".38" stop-color="var(--paint)"/><stop offset=".76" stop-color="var(--paint-dark)"/><stop offset="1" stop-color="var(--paint)"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#74928c"/><stop offset=".55" stop-color="#243d38"/><stop offset="1" stop-color="#11221e"/></linearGradient><radialGradient id="tire"><stop offset=".6" stop-color="#151b19"/><stop offset=".85" stop-color="#303732"/><stop offset="1" stop-color="#111613"/></radialGradient><filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter></defs><ellipse cx="404" cy="265" rx="310" ry="11" fill="#1b2f20" opacity=".19" filter="url(#shadow)"/>
   <path d="M92 210 Q88 185 140 177 L218 164 ${roof.slice(8)} Q605 163 660 180 L702 195 Q720 207 711 235 L665 249 L139 249 Q103 242 94 229Z" fill="url(#paint)" stroke="#13291d" stroke-width="1.5"/>
   <path d="${roof} Q394 153 218 164Z" fill="url(#paint)" stroke="#183528" stroke-width="1.3"/>
-  <path d="${suv ? 'M248 155 Q274 121 311 119 L462 119 Q491 124 533 155Z' : 'M252 157 Q282 124 316 122 Q375 115 414 139 L441 157Z'}" fill="url(#glass)" stroke="#a6b9a6" stroke-width="1.4"/>
-  <path d="${suv ? 'M361 119 361 155 M455 119 472 155' : 'M348 121 347 158'}" fill="none" stroke="#132c21" stroke-width="5"/>
+  <path d="${suv ? 'M248 155 Q274 121 311 119 L462 119 Q491 124 533 155Z' : saloon ? 'M251 157 Q280 125 316 124 L432 124 Q464 126 507 157Z' : 'M252 157 Q282 124 316 122 Q375 115 414 139 L441 157Z'}" fill="url(#glass)" stroke="#a6b9a6" stroke-width="1.4"/>
+  <path d="${suv ? 'M361 119 361 155 M455 119 472 155' : saloon ? 'M354 124 354 157 M435 125 450 157' : 'M348 121 347 158'}" fill="none" stroke="#132c21" stroke-width="5"/>
   <path d="M${suv ? '367' : '348'} 163 L${suv ? '370' : '356'} 232 Q444 240 503 232 L520 170" fill="none" stroke="#142b20" opacity=".55"/>
   <path d="M230 170 Q445 156 663 187" fill="none" stroke="#ffffff" stroke-width="2" opacity=".3"/>
   <path d="M277 227 Q418 239 535 225" fill="none" stroke="#99ac8c" stroke-width="1.4" opacity=".5"/>
@@ -86,7 +87,7 @@ function carIllustration(model) {
   <path d="M95 218 140 213 M662 220 708 215" stroke="#0c1c13" stroke-width="5"/>
   <path d="M411 173h18" stroke="#1d3427" stroke-width="4" stroke-linecap="round"/>
   <path d="M447 151 462 153 468 161 444 160Z" fill="var(--paint-dark)" stroke="#203e2d"/>
-  <path d="M270 170 Q279 153 288 166" fill="var(--interior)"/>
+  <path d="M290 155 L293 145 Q295 141 300 142 L304 148 L309 155Z M373 156 L376 147 Q379 144 383 147 L390 156Z" fill="var(--interior)"/>
   ${[209,588].map((x,i)=>`<g transform="translate(${x} 232)"><circle r="51" fill="url(#tire)"/><circle r="40" fill="#879088"/><circle r="36" fill="#1a211e"/><path d="M20-23 24 18" stroke="#c8a642" stroke-width="8"/><g class="wheel-metal">${Array.from({length:10},(_,n)=>`<path transform="rotate(${n*36})" d="M-3-5-4-34 1-37 5-7Z"/>`).join('')}</g><circle r="12" fill="#929e94"/><circle r="7" fill="#353e36"/><circle r="2" fill="#cbb47c"/><circle r="44" fill="none" stroke="#606b61" opacity=".5"/></g>`).join('')}
   <path d="M159 228 Q165 175 208 175 Q254 175 261 228 M536 228 Q541 176 588 176 Q635 176 641 228" fill="none" stroke="var(--paint-light)" opacity=".5" stroke-width="2"/>
   <path d="M106 233 151 243 M648 243 700 230" fill="none" stroke="#dce5cf" opacity=".25"/>
@@ -119,6 +120,7 @@ function setupStudio() {
     $('[data-finish-mood]').textContent = finish.mood;
     $('[data-config-summary]').textContent = `${model.name} · ${finish.name} · ${configuration.wheel === 'dark' ? 'Satin dark' : 'Brushed silver'} · ${configuration.interior === 'tan' ? 'Cognac' : 'Black'}`;
     $('[data-official-config]').href = model.url;
+    history.replaceState(null, '', '#' + new URLSearchParams(configuration).toString());
   }
   form.addEventListener('change', () => { configuration = validConfiguration(Object.fromEntries(new FormData(form))); updateStudio(); });
   $('[data-reset]').addEventListener('click', () => { configuration = validConfiguration(); syncInputs(); notify('Back to the original expression.'); });
