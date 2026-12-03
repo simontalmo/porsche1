@@ -6,10 +6,10 @@ An independent Porsche enthusiast concept, originally designed and coded by **Si
 
 - `index.html`: editorial landing page, original driving film, model selection and heritage timeline.
 - `models.html`: all six original model families, category filters, model detail dialogs and a personal saved collection.
-- `manufactors.html`: the original Custom URL, now a photographic design studio pairing model reference images with five paint moods, two wheel finishes, two interior moods, local saving and shareable palettes.
+- `manufactors.html`: the original Custom URL, now a photographic design studio with live photographic paint and wheel recolouring, an interior material view, five paint moods, two wheel finishes, two interior moods, local saving and shareable palettes.
 - `404.html`: a recovery page for the GitHub Pages project path.
 
-Selections are kept in this browser only. Storage and clipboard failures have fallbacks. There are no accounts, analytics, purchases, bookings or remote data collection. The studio is a model inspiration and material palette tool. Photographs remain reference images; selected finishes are shown in the samples. Exact vehicle configuration continues on Porsche's official website.
+Selections are kept in this browser only. Storage and clipboard failures have fallbacks. There are no accounts, analytics, purchases, bookings or remote data collection. The studio recolours masked paint and wheel regions of each original photograph in the browser while preserving the camera, scenery and texture. The Interior view uses one AI-generated concept image to compare Black and Cognac leather; it does not claim a model-specific interior. All colours are illustrative. Exact vehicle configuration continues on Porsche's official website.
 
 ## Run locally
 

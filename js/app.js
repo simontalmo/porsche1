@@ -1,3 +1,4 @@
+import { createPhotoRenderer } from './studio-renderer.js';
 import { models, finishes, validConfiguration } from './data.js';
 
 const $ = selector => document.querySelector(selector);
@@ -65,7 +66,7 @@ function showStory() {
   openDialog(dialogTop('AN ENDURING OBSESSION') + '<div class="story-body"><div><span class="eyebrow">THE STORY</span><h2 id="detail-title">A restless<br><em>kind of heritage.</em></h2></div><ol class="timeline"><li><strong>1948</strong><p>The 356 marks the beginning of the Porsche sports car story. A light, purposeful idea with a lasting influence.</p></li><li><strong>1963</strong><p>The car that would become the 911 makes its debut. The silhouette begins a story that continues to evolve.</p></li><li><strong>2002</strong><p>The Cayenne opens a new chapter, bringing Porsche’s sporting perspective to a different kind of vehicle.</p></li><li><strong>2019</strong><p>The Taycan introduces a fully electric expression of the Porsche sports car.</p></li></ol></div>');
 }
 function showAbout() {
-  openDialog(dialogTop('A PROJECT BY SIMON TALMO') + '<div class="about-body"><h2 id="detail-title">A shared obsession.</h2><p>Porsche Perspective is an independent enthusiast concept, originally designed and coded by Simon Talmo. This new edition brings that original passion into an editorial experience.</p><p>This is not an official Porsche website, dealership or ordering service. The design studio pairs model reference images with a personal material palette. The photograph does not change with the finish selections. Actual options, pricing and availability are provided by Porsche.</p><p>The model collection includes photographs of earlier generations and original concept illustrations. Photography: Porsche / PistonHeads and Unsplash. The model illustrations were newly AI-generated for this edition and are creative representations. Driving footage comes from Simon’s original project.</p><p><a href="https://github.com/simontalmo/porsche1" target="_blank" rel="noopener noreferrer">Explore the project on GitHub</a></p></div>');
+  openDialog(dialogTop('A PROJECT BY SIMON TALMO') + '<div class="about-body"><h2 id="detail-title">A shared obsession.</h2><p>Porsche Perspective is an independent enthusiast concept, originally designed and coded by Simon Talmo. This new edition brings that original passion into an editorial experience.</p><p>This is not an official Porsche website, dealership or ordering service. The design studio changes paint and wheel finishes on the same photograph. A shared concept interior shows Black and Cognac leather; it is not a model-specific specification. Colours are illustrative. Actual options, pricing and availability are provided by Porsche.</p><p>The model collection includes photographs of earlier generations and original concept illustrations. Photography: Porsche / PistonHeads and Unsplash. The model illustrations were newly AI-generated for this edition and are creative representations. Driving footage comes from Simon’s original project.</p><p><a href="https://github.com/simontalmo/porsche1" target="_blank" rel="noopener noreferrer">Explore the project on GitHub</a></p></div>');
 }
 
 let configuration;
@@ -76,6 +77,15 @@ function setupStudio() {
   configuration = validConfiguration(hash.has('model') ? Object.fromEntries(hash) : storage.read('design', {}));
   $('[data-studio-models]').innerHTML = models.map(model => `<label><input type="radio" name="model" value="${model.id}"><span>${model.name}</span></label>`).join('');
   $('[data-swatches]').innerHTML = finishes.map(finish => `<label class="swatch-label" title="${finish.name}"><input type="radio" name="finish" value="${finish.id}" aria-label="${finish.name}"><span style="--swatch:${finish.color}"></span></label>`).join('');
+  let studioView = 'exterior';
+  const renderPhoto = createPhotoRenderer($('[data-studio-canvas]'), $('[data-studio-photo]'), state => {
+    $('[data-render-status]').textContent = state === 'error' ? 'Preview unavailable. Your selections are kept. Try another model or reload.' : state === 'loading' ? 'Preparing your preview…' : '';
+    $('.studio-photograph').setAttribute('aria-busy', String(state === 'loading'));
+  });
+  document.querySelectorAll('[data-studio-view]').forEach(button => button.addEventListener('click', () => {
+    studioView = button.dataset.studioView;
+    updateStudio();
+  }));
   function syncInputs() {
     for (const [name,value] of Object.entries(configuration)) form.querySelector(`[name="${name}"][value="${value}"]`).checked = true;
     updateStudio();
@@ -90,9 +100,11 @@ function setupStudio() {
     document.documentElement.style.setProperty('--interior', configuration.interior === 'tan' ? '#ac7950' : '#272a29');
     $('[data-stage-model]').textContent = model.name;
     const reference = $('[data-studio-photo]');
-    if (reference.getAttribute('src') !== model.image) reference.src = model.image;
     reference.alt = model.alt;
-    $('[data-reference-kind]').textContent = model.image.startsWith('assets/models/') ? 'AI-generated model reference' : 'Model reference photography';
+    document.querySelectorAll('[data-studio-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.studioView === studioView)));
+    $('[data-reference-kind]').textContent = studioView === 'interior' ? 'Concept interior · Material preview' : 'Your exterior · Colour study';
+    $('[data-stage-model]').textContent = studioView === 'interior' ? (configuration.interior === 'tan' ? 'Cognac' : 'Black') : model.name;
+    void renderPhoto(model, finish, { ...configuration }, studioView);
     $('[data-wheel-name]').textContent = configuration.wheel === 'dark' ? 'Satin dark' : 'Brushed silver';
     $('[data-interior-name]').textContent = configuration.interior === 'tan' ? 'Cognac' : 'Black';
     $('[data-finish-name]').textContent = finish.name;
@@ -102,7 +114,7 @@ function setupStudio() {
     $('[data-official-config]').href = model.url;
     history.replaceState(null, '', '#' + new URLSearchParams(configuration).toString());
   }
-  form.addEventListener('change', () => { configuration = validConfiguration(Object.fromEntries(new FormData(form))); updateStudio(); });
+  form.addEventListener('change', event => { configuration = validConfiguration(Object.fromEntries(new FormData(form))); studioView = event.target.name === 'interior' ? 'interior' : 'exterior'; updateStudio(); });
   $('[data-reset]').addEventListener('click', () => { configuration = validConfiguration(); syncInputs(); notify('Back to the original expression.'); });
   $('[data-save-design]').addEventListener('click', () => {
     const ok = storage.write('design', configuration);

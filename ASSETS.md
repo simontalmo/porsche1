@@ -11,3 +11,5 @@ This is an independent enthusiast/portfolio concept by Simon Talmo, not an offic
 - The Porsche-style display font is retained from the original repository; see `fonter/911porschav3.txt` for its noncommercial-use terms.
 
 Current specifications and commercial configuration are linked to Porsche's official website. No current pricing or performance claims are invented here.
+
+The studio uses client-side masked colour transforms on the same exterior photographs. `assets/models/interior-material.webp` is a new AI-generated, shared concept interior reference for comparing Black and Cognac; it is not a model-specific Porsche interior.
