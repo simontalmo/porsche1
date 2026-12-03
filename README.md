@@ -24,7 +24,7 @@ npm start
 
 Open the local URL printed by the server. `PORT` can override the default port. `npm run build` creates a static `dist/` with only public application assets.
 
-The existing GitHub Pages site is https://simontalmo.github.io/porsche1/. Source changes are kept on a separate branch for review; the built site can be published from `gh-pages` without overwriting the original `main` source.
+The existing GitHub Pages site is https://simontalmo.github.io/porsche1/. The site publishes from the root of `main`. Source changes use pull requests and automated checks; merging updates the public site. The original project remains available in Git history.
 
 ## Accessibility and resilience
 
